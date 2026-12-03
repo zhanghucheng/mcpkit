@@ -151,6 +151,21 @@ def nav_html() -> str:
     """
 
 
+def analytics_tag() -> str:
+    return (
+        '<script data-meloza-analytics="mcpkit">'
+        "(function(){try{if(location.protocol!=='https:'||navigator.webdriver||"
+        "/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|curl|wget|python/i.test(navigator.userAgent||''))return;"
+        "var s='mcpkit',d=new Date(Date.now()+288e5).toISOString().slice(0,10).replace(/-/g,'_'),"
+        "b='https://abacus.jasoncameron.dev/hit/meloza_analytics_9f4c2e8a/';"
+        "fetch(b+'pv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});"
+        "fetch(b+'tot_'+s,{mode:'cors',keepalive:true}).catch(function(){});"
+        "var k='_mz_uv_'+s+'_'+d;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');"
+        "fetch(b+'uv_'+s+'_'+d,{mode:'cors',keepalive:true}).catch(function(){});}"
+        "}catch(e){}})();</script>"
+    )
+
+
 def footer_html() -> str:
     sis = CONFIG["sister_site"]
     return f"""
@@ -163,6 +178,7 @@ def footer_html() -> str:
         <a href="./refund.html">Refund Policy</a>
       </div>
     </footer>
+    {analytics_tag()}
     """
 
 
