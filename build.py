@@ -865,10 +865,29 @@ def main() -> None:
         encoding="utf-8",
     )
     (DIST / "robots.txt").write_text(
-        f"User-agent: *\nDisallow: /claim.html\nAllow: /\nSitemap: {CONFIG['site_url']}/sitemap.xml\n",
+        f"User-agent: *\nDisallow: /claim.html\nAllow: /\n\n"
+        f"User-agent: OAI-SearchBot\nAllow: /\n\n"
+        f"User-agent: PerplexityBot\nAllow: /\n\n"
+        f"User-agent: ClaudeBot\nAllow: /\n\n"
+        f"Sitemap: {CONFIG['site_url']}/sitemap.xml\n",
         encoding="utf-8",
     )
-    print(f"Built {len(all_files)} HTML pages + claim.html + sitemap.xml + robots.txt into {DIST}")
+    llms_txt = (
+        f"# MCPKit ({CONFIG['site_url']})\n\n"
+        "> Free visual Model Context Protocol (MCP) JSON configuration generators (Claude Desktop, Cursor, VS Code `${input:...}` secret prompts, Claude Code CLI) for 28+ developer services, plus `CLAUDE.md` / `.cursor/rules` / `AGENTS.md` stack rule generators.\n\n"
+        "## Production TypeScript Kits (One-Time Purchase via Creem)\n"
+        f"- **Production MCP Server & OAuth2 Security Starter Kit ($35)**: {CONFIG['mcp_product']['checkout_url_usd']}\n"
+        f"- **Indie AI SaaS, Multi-LLM Router & MCP Complete 3-in-1 Vault ($69)**: {CONFIG['vault_product']['checkout_url_usd']}\n\n"
+        "## Interactive Generators\n"
+        + "\n".join(f"- [{lbl}]({CONFIG['site_url']}/{s}.html)" for s, lbl in (mcp_links + rule_links))
+        + "\n\n## Sister Meloza Tools\n"
+        "- [MarginKit](https://marginkit.meloza.app): Payment Fee & LLM API Profit Margin Calculators.\n"
+        "- [LocalLedger](https://ledger.meloza.app): Zero-Upload Offline Bank Statement PDF to CSV, Excel & QuickBooks (.qbo) Converter.\n"
+        "- [RatioPack](https://ratios.meloza.app): 1-Click Etsy Wall Art 5-Ratio & True 300 DPI ZIP Packer.\n"
+        "- [Meloza Play](https://play.meloza.app): Daily Logic Puzzle Arcade & Printable PDF Puzzle Books.\n"
+    )
+    (DIST / "llms.txt").write_text(llms_txt, encoding="utf-8")
+    print(f"Built {len(all_files)} HTML pages + claim.html + llms.txt + sitemap.xml + robots.txt into {DIST}")
 
 
 if __name__ == "__main__":

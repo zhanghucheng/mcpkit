@@ -1,0 +1,55 @@
+# MCPKit (https://mcpkit.meloza.app)
+
+> Free visual Model Context Protocol (MCP) JSON configuration generators (Claude Desktop, Cursor, VS Code `${input:...}` secret prompts, Claude Code CLI) for 28+ developer services, plus `CLAUDE.md` / `.cursor/rules` / `AGENTS.md` stack rule generators.
+
+## Production TypeScript Kits (One-Time Purchase via Creem)
+- **Production MCP Server & OAuth2 Security Starter Kit ($35)**: https://www.creem.io/product/prod_6kG5ZEUPcS5gSDStAS2JW4
+- **Indie AI SaaS, Multi-LLM Router & MCP Complete 3-in-1 Vault ($69)**: https://www.creem.io/product/prod_7QxfJUtBBcRjV4TlztYE9t
+
+## Interactive Generators
+- [PostgreSQL MCP Config Generator](https://mcpkit.meloza.app/postgres-mcp-config-generator.html)
+- [GitHub MCP Config Generator](https://mcpkit.meloza.app/github-mcp-config-generator.html)
+- [Supabase MCP Config Generator](https://mcpkit.meloza.app/supabase-mcp-config-generator.html)
+- [Stripe MCP Config Generator](https://mcpkit.meloza.app/stripe-mcp-config-generator.html)
+- [Playwright Browser MCP Config Generator](https://mcpkit.meloza.app/playwright-mcp-config-generator.html)
+- [Cloudflare Workers & D1 MCP Config Generator](https://mcpkit.meloza.app/cloudflare-mcp-config-generator.html)
+- [Slack Workspace MCP Config Generator](https://mcpkit.meloza.app/slack-mcp-config-generator.html)
+- [Notion Workspace MCP Config Generator](https://mcpkit.meloza.app/notion-mcp-config-generator.html)
+- [Linear Issues MCP Config Generator](https://mcpkit.meloza.app/linear-mcp-config-generator.html)
+- [SQLite Local DB MCP Config Generator](https://mcpkit.meloza.app/sqlite-mcp-config-generator.html)
+- [Redis / Upstash MCP Config Generator](https://mcpkit.meloza.app/redis-mcp-config-generator.html)
+- [Docker Containers MCP Config Generator](https://mcpkit.meloza.app/docker-mcp-config-generator.html)
+- [Kubernetes (kubectl) MCP Config Generator](https://mcpkit.meloza.app/kubernetes-mcp-config-generator.html)
+- [Sentry Error Tracking MCP Config Generator](https://mcpkit.meloza.app/sentry-mcp-config-generator.html)
+- [AWS Cloud & Bedrock MCP Config Generator](https://mcpkit.meloza.app/aws-mcp-config-generator.html)
+- [Google BigQuery MCP Config Generator](https://mcpkit.meloza.app/bigquery-mcp-config-generator.html)
+- [Local Filesystem Sandbox MCP Config Generator](https://mcpkit.meloza.app/filesystem-mcp-config-generator.html)
+- [Git Repository History MCP Config Generator](https://mcpkit.meloza.app/git-mcp-config-generator.html)
+- [Brave Web Search MCP Config Generator](https://mcpkit.meloza.app/brave-search-mcp-config-generator.html)
+- [Puppeteer Headless Chrome MCP Config Generator](https://mcpkit.meloza.app/puppeteer-mcp-config-generator.html)
+- [Figma Design-to-Code MCP Config Generator](https://mcpkit.meloza.app/figma-mcp-config-generator.html)
+- [Atlassian Jira & Confluence MCP Config Generator](https://mcpkit.meloza.app/jira-mcp-config-generator.html)
+- [Shopify Dev & GraphQL MCP Config Generator](https://mcpkit.meloza.app/shopify-mcp-config-generator.html)
+- [MongoDB Atlas MCP Config Generator](https://mcpkit.meloza.app/mongodb-mcp-config-generator.html)
+- [MySQL / PlanetScale MCP Config Generator](https://mcpkit.meloza.app/mysql-mcp-config-generator.html)
+- [Grafana & Prometheus MCP Config Generator](https://mcpkit.meloza.app/grafana-mcp-config-generator.html)
+- [Obsidian Knowledge Vault MCP Config Generator](https://mcpkit.meloza.app/obsidian-mcp-config-generator.html)
+- [Airtable Bases MCP Config Generator](https://mcpkit.meloza.app/airtable-mcp-config-generator.html)
+- [Next.js 15 App Router + TypeScript Rules](https://mcpkit.meloza.app/nextjs-app-router-typescript-ai-rules-generator.html)
+- [Python 3.12+ FastAPI + Pydantic v2 Rules](https://mcpkit.meloza.app/python-fastapi-pydantic-ai-rules-generator.html)
+- [React 19 + Tailwind CSS v4 + shadcn/ui Rules](https://mcpkit.meloza.app/react-tailwind-shadcn-ai-rules-generator.html)
+- [Cloudflare Workers + Hono + D1/KV Rules](https://mcpkit.meloza.app/cloudflare-workers-hono-ai-rules-generator.html)
+- [Supabase + PostgreSQL Row-Level Security Rules](https://mcpkit.meloza.app/supabase-postgres-rls-ai-rules-generator.html)
+- [Rust + Tokio + Axum + SQLx Rules](https://mcpkit.meloza.app/rust-axum-tokio-ai-rules-generator.html)
+- [Go 1.24 + Chi/Stdlib Mux + sqlc Rules](https://mcpkit.meloza.app/go-chi-sqlc-ai-rules-generator.html)
+- [Expo SDK + React Native + TypeScript Rules](https://mcpkit.meloza.app/expo-react-native-ai-rules-generator.html)
+- [Svelte 5 Runes + SvelteKit + TypeScript Rules](https://mcpkit.meloza.app/sveltekit-typescript-ai-rules-generator.html)
+- [Nuxt 4 + Vue 3 Composition API + TypeScript Rules](https://mcpkit.meloza.app/nuxt-vue-typescript-ai-rules-generator.html)
+- [Django 5 + DRF / Django Ninja + Celery Rules](https://mcpkit.meloza.app/django-drf-celery-ai-rules-generator.html)
+- [TypeScript Monorepo (Turborepo + Bun/pnpm) Rules](https://mcpkit.meloza.app/nodejs-monorepo-turborepo-ai-rules-generator.html)
+
+## Sister Meloza Tools
+- [MarginKit](https://marginkit.meloza.app): Payment Fee & LLM API Profit Margin Calculators.
+- [LocalLedger](https://ledger.meloza.app): Zero-Upload Offline Bank Statement PDF to CSV, Excel & QuickBooks (.qbo) Converter.
+- [RatioPack](https://ratios.meloza.app): 1-Click Etsy Wall Art 5-Ratio & True 300 DPI ZIP Packer.
+- [Meloza Play](https://play.meloza.app): Daily Logic Puzzle Arcade & Printable PDF Puzzle Books.
