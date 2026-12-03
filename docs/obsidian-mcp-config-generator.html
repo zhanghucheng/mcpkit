@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obsidian Knowledge Vault MCP Server Config Generator — Claude Desktop, Cursor & VS Code</title>
+  <meta name="description" content="Search personal markdown notes, backlinks, and daily architecture logs via MCP. Generate ready-to-paste Obsidian Knowledge Vault MCP JSON for Claude Desktop, Cursor, VS Code Copilot, Windsurf, and Claude Code CLI." />
+  <link rel="canonical" href="https://mcpkit.meloza.app/obsidian-mcp-config-generator.html" />
+  <style>
+:root {
+  --bg: #0a0e16;
+  --card: #121926;
+  --card-alt: #172133;
+  --border: #25334d;
+  --text: #eef3fb;
+  --muted: #93a3bc;
+  --brand: #60a5fa;
+  --accent: #34d399;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { max-width: 1080px; margin: 0 auto; padding: 24px 20px 64px; }
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 18px; margin-bottom: 26px; border-bottom: 1px solid var(--border);
+  flex-wrap: wrap; gap: 12px;
+}
+.logo { font-weight: 800; font-size: 1.25rem; color: var(--text); letter-spacing: -0.02em; }
+.logo span { color: var(--accent); }
+nav { display: flex; gap: 16px; font-size: 0.9rem; flex-wrap: wrap; }
+nav a { color: var(--muted); }
+nav a:hover { color: var(--text); text-decoration: none; }
+.badge {
+  display: inline-block; font-size: 0.76rem; font-weight: 600;
+  color: var(--accent); background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.3); padding: 4px 10px; border-radius: 999px;
+  margin-bottom: 10px;
+}
+h1 { font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.22; letter-spacing: -0.02em; margin-bottom: 10px; }
+.subtitle { color: var(--muted); font-size: 1rem; max-width: 790px; }
+.grid-tool {
+  display: grid; grid-template-columns: 370px 1fr; gap: 20px; margin: 24px 0 32px;
+}
+@media (max-width: 840px) { .grid-tool { grid-template-columns: 1fr; } }
+.panel {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px;
+}
+.field { margin-bottom: 14px; }
+.field label {
+  display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; font-weight: 600;
+}
+input[type="text"], select, textarea {
+  width: 100%; padding: 9px 11px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  font-size: 0.9rem; font-family: inherit;
+}
+textarea.code-out {
+  font-family: var(--mono); font-size: 0.84rem; line-height: 1.55;
+  min-height: 270px; resize: vertical; color: #d6e8ff;
+}
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.tab-btn {
+  background: var(--card-alt); color: var(--muted); border: 1px solid var(--border);
+  padding: 6px 11px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+}
+.tab-btn.active {
+  background: rgba(96, 165, 250, 0.16); color: var(--text); border-color: var(--brand);
+}
+.btn-row { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-block; background: var(--accent); color: #042419;
+  font-weight: 700; padding: 11px 18px; border-radius: 10px; font-size: 0.92rem;
+  border: none; cursor: pointer; white-space: nowrap;
+}
+.btn-primary:hover { opacity: 0.92; text-decoration: none; }
+.btn-sec {
+  background: var(--card-alt); color: var(--text); border: 1px solid var(--border);
+  font-weight: 600; padding: 9px 14px; border-radius: 8px; font-size: 0.85rem; cursor: pointer;
+}
+.path-hint {
+  font-family: var(--mono); font-size: 0.78rem; color: var(--muted);
+  background: var(--card-alt); padding: 8px 10px; border-radius: 8px; margin-bottom: 10px;
+}
+.cta-box {
+  background: linear-gradient(135deg, #13233b 0%, #102b28 100%);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  border-radius: 14px; padding: 24px; margin: 30px 0;
+  display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.cta-box h2 { font-size: 1.22rem; margin-bottom: 6px; }
+.cta-box p { color: var(--muted); font-size: 0.92rem; max-width: 620px; }
+.section { margin-top: 34px; }
+.section h2 { font-size: 1.25rem; margin-bottom: 14px; }
+.faq-item {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 15px 18px; margin-bottom: 10px;
+}
+.faq-item h3 { font-size: 0.98rem; margin-bottom: 5px; }
+.faq-item p { color: var(--muted); font-size: 0.9rem; }
+.links-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 10px;
+}
+.link-card {
+  display: block; background: var(--card); border: 1px solid var(--border);
+  padding: 11px 13px; border-radius: 10px; color: var(--text); font-size: 0.86rem;
+}
+.link-card:hover { border-color: var(--brand); text-decoration: none; }
+footer {
+  margin-top: 52px; padding-top: 22px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  color: var(--muted); font-size: 0.84rem;
+}
+.prose h2 { margin: 22px 0 10px; font-size: 1.2rem; }
+.prose p, .prose li { color: var(--muted); margin-bottom: 10px; }
+.prose ul { padding-left: 20px; }
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I add the Obsidian Knowledge Vault MCP server to Claude Desktop or Cursor?", "acceptedAnswer": {"@type": "Answer", "text": "Select your client tab above, fill in any required Obsidian Knowledge Vault credentials, and paste the generated JSON into claude_desktop_config.json or .cursor/mcp.json."}}, {"@type": "Question", "name": "How do I avoid committing Obsidian Knowledge Vault credentials to Git?", "acceptedAnswer": {"@type": "Answer", "text": "Switch to the VS Code (.vscode/mcp.json) tab to use ${input:...} secret prompts, or add .cursor/mcp.json to your .gitignore."}}]}</script>
+</head>
+<body>
+  <div class="container">
+    
+    <header>
+      <a class="logo" href="./index.html">MCP<span>Kit</span></a>
+      <nav>
+        <a href="./index.html">MCP Config Builder</a>
+        <a href="./nextjs-app-router-typescript-ai-rules-generator.html">CLAUDE.md & Cursor Rules</a>
+        <a href="./pricing.html">Server SDK ($35–$69)</a>
+        <a href="https://marginkit.meloza.app" rel="noopener">SaaS & LLM Cost Calc ↗</a>
+      </nav>
+    </header>
+    
+    <section>
+      <span class="badge">Claude Desktop · Cursor · VS Code Copilot · Windsurf · Claude Code CLI</span>
+      <h1>Obsidian Knowledge Vault MCP Server Configuration Generator</h1>
+      <p class="subtitle">Search personal markdown notes, backlinks, and daily architecture logs via MCP. Generate ready-to-paste Obsidian Knowledge Vault MCP JSON for Claude Desktop, Cursor, VS Code Copilot, Windsurf, and Claude Code CLI.</p>
+    </section>
+
+    <div class="grid-tool">
+      <div class="panel">
+        <div class="field">
+          <label>Quick Preset Integration</label>
+          <select id="sel-preset"></select>
+        </div>
+        <div class="field">
+          <label>Server Identifier Key</label>
+          <input type="text" id="inp-name" value="obsidian" />
+        </div>
+        <div class="field">
+          <label>Runner / Command</label>
+          <select id="inp-cmd">
+            <option value="npx" >npx (Node.js package)</option>
+            <option value="uvx" selected>uvx (Python astral uv)</option>
+            <option value="bunx" >bunx (Bun fast runner)</option>
+            <option value="docker" >docker (Containerized)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Arguments (space-separated)</label>
+          <input type="text" id="inp-args" value="mcp-obsidian" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Environment Variables (KEY=VALUE per line)</label>
+          <textarea id="inp-env" rows="4" style="font-family:var(--mono);font-size:0.82rem;">OBSIDIAN_API_KEY=YOUR_LOCAL_REST_KEY</textarea>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="tabs" id="client-tabs">
+          <button class="tab-btn active" data-client="claude">Claude Desktop</button>
+          <button class="tab-btn" data-client="cursor">Cursor (.cursor/mcp.json)</button>
+          <button class="tab-btn" data-client="vscode">VS Code (.vscode/mcp.json)</button>
+          <button class="tab-btn" data-client="windsurf">Windsurf</button>
+          <button class="tab-btn" data-client="cli">Claude Code CLI</button>
+        </div>
+        <div class="path-hint" id="path-hint">Config file: ~/Library/Application Support/Claude/claude_desktop_config.json</div>
+        <textarea class="code-out" id="out-code" readonly></textarea>
+        <div id="sec-warn" style="margin-top:8px;font-size:0.82rem;color:var(--accent);"></div>
+        <div class="btn-row">
+          <button class="btn-primary" id="btn-copy">Copy Config</button>
+          <button class="btn-sec" id="btn-dl">Download JSON</button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="cta-box">
+      <div>
+        <span class="badge">Production TypeScript MCP Server & Security SDK</span>
+        <h2>Production MCP Server & OAuth2 Security Starter Kit (TypeScript)</h2>
+        <p>Ship spec-compliant Streamable-HTTP & stdio MCP servers on Cloudflare Workers, Next.js, or Bun — with Bearer scopes, rate limiting & automatic secret redaction.</p>
+        <p style="margin-top:7px;font-size:0.86rem;color:var(--accent);">
+          ★ Or unlock the <strong>3-in-1 Complete Developer Vault</strong> (MCP Server SDK + Multi-LLM Router + Creem/Stripe Billing Guard) for <strong>$69</strong> (save $34).
+        </p>
+      </div>
+      <div style="text-align:right;display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
+        <a class="btn-primary" href="https://www.creem.io/product/prod_6kG5ZEUPcS5gSDStAS2JW4" rel="noopener">Get MCP Server Kit — $35 →</a>
+        <a href="https://www.creem.io/product/prod_7QxfJUtBBcRjV4TlztYE9t" rel="noopener" style="font-size:0.85rem;color:var(--brand);">Or 3-in-1 Complete Vault — $69 →</a>
+      </div>
+    </div>
+    
+
+    <section class="section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item"><h3>How do I add the Obsidian Knowledge Vault MCP server to Claude Desktop or Cursor?</h3><p>Select your client tab above, fill in any required Obsidian Knowledge Vault credentials, and paste the generated JSON into claude_desktop_config.json or .cursor/mcp.json.</p></div>
+<div class="faq-item"><h3>How do I avoid committing Obsidian Knowledge Vault credentials to Git?</h3><p>Switch to the VS Code (.vscode/mcp.json) tab to use ${input:...} secret prompts, or add .cursor/mcp.json to your .gitignore.</p></div>
+    </section>
+
+    <section class="section">
+      <h2>28 Ready-to-Use MCP Server Config Generators</h2>
+      <div class="links-grid"><a class="link-card" href="./postgres-mcp-config-generator.html">PostgreSQL MCP Config Generator</a>
+<a class="link-card" href="./github-mcp-config-generator.html">GitHub MCP Config Generator</a>
+<a class="link-card" href="./supabase-mcp-config-generator.html">Supabase MCP Config Generator</a>
+<a class="link-card" href="./stripe-mcp-config-generator.html">Stripe MCP Config Generator</a>
+<a class="link-card" href="./playwright-mcp-config-generator.html">Playwright Browser MCP Config Generator</a>
+<a class="link-card" href="./cloudflare-mcp-config-generator.html">Cloudflare Workers & D1 MCP Config Generator</a>
+<a class="link-card" href="./slack-mcp-config-generator.html">Slack Workspace MCP Config Generator</a>
+<a class="link-card" href="./notion-mcp-config-generator.html">Notion Workspace MCP Config Generator</a>
+<a class="link-card" href="./linear-mcp-config-generator.html">Linear Issues MCP Config Generator</a>
+<a class="link-card" href="./sqlite-mcp-config-generator.html">SQLite Local DB MCP Config Generator</a>
+<a class="link-card" href="./redis-mcp-config-generator.html">Redis / Upstash MCP Config Generator</a>
+<a class="link-card" href="./docker-mcp-config-generator.html">Docker Containers MCP Config Generator</a>
+<a class="link-card" href="./kubernetes-mcp-config-generator.html">Kubernetes (kubectl) MCP Config Generator</a>
+<a class="link-card" href="./sentry-mcp-config-generator.html">Sentry Error Tracking MCP Config Generator</a>
+<a class="link-card" href="./aws-mcp-config-generator.html">AWS Cloud & Bedrock MCP Config Generator</a>
+<a class="link-card" href="./bigquery-mcp-config-generator.html">Google BigQuery MCP Config Generator</a>
+<a class="link-card" href="./filesystem-mcp-config-generator.html">Local Filesystem Sandbox MCP Config Generator</a>
+<a class="link-card" href="./git-mcp-config-generator.html">Git Repository History MCP Config Generator</a>
+<a class="link-card" href="./brave-search-mcp-config-generator.html">Brave Web Search MCP Config Generator</a>
+<a class="link-card" href="./puppeteer-mcp-config-generator.html">Puppeteer Headless Chrome MCP Config Generator</a>
+<a class="link-card" href="./figma-mcp-config-generator.html">Figma Design-to-Code MCP Config Generator</a>
+<a class="link-card" href="./jira-mcp-config-generator.html">Atlassian Jira & Confluence MCP Config Generator</a>
+<a class="link-card" href="./shopify-mcp-config-generator.html">Shopify Dev & GraphQL MCP Config Generator</a>
+<a class="link-card" href="./mongodb-mcp-config-generator.html">MongoDB Atlas MCP Config Generator</a>
+<a class="link-card" href="./mysql-mcp-config-generator.html">MySQL / PlanetScale MCP Config Generator</a>
+<a class="link-card" href="./grafana-mcp-config-generator.html">Grafana & Prometheus MCP Config Generator</a>
+<a class="link-card" href="./airtable-mcp-config-generator.html">Airtable Bases MCP Config Generator</a></div>
+    </section>
+
+    <section class="section">
+      <h2>AI Coding Rules Generators (CLAUDE.md / .cursorrules / AGENTS.md)</h2>
+      <div class="links-grid"><a class="link-card" href="./nextjs-app-router-typescript-ai-rules-generator.html">Next.js 15 App Router + TypeScript Rules</a>
+<a class="link-card" href="./python-fastapi-pydantic-ai-rules-generator.html">Python 3.12+ FastAPI + Pydantic v2 Rules</a>
+<a class="link-card" href="./react-tailwind-shadcn-ai-rules-generator.html">React 19 + Tailwind CSS v4 + shadcn/ui Rules</a>
+<a class="link-card" href="./cloudflare-workers-hono-ai-rules-generator.html">Cloudflare Workers + Hono + D1/KV Rules</a>
+<a class="link-card" href="./supabase-postgres-rls-ai-rules-generator.html">Supabase + PostgreSQL Row-Level Security Rules</a>
+<a class="link-card" href="./rust-axum-tokio-ai-rules-generator.html">Rust + Tokio + Axum + SQLx Rules</a>
+<a class="link-card" href="./go-chi-sqlc-ai-rules-generator.html">Go 1.24 + Chi/Stdlib Mux + sqlc Rules</a>
+<a class="link-card" href="./expo-react-native-ai-rules-generator.html">Expo SDK + React Native + TypeScript Rules</a>
+<a class="link-card" href="./sveltekit-typescript-ai-rules-generator.html">Svelte 5 Runes + SvelteKit + TypeScript Rules</a>
+<a class="link-card" href="./nuxt-vue-typescript-ai-rules-generator.html">Nuxt 4 + Vue 3 Composition API + TypeScript Rules</a>
+<a class="link-card" href="./django-drf-celery-ai-rules-generator.html">Django 5 + DRF / Django Ninja + Celery Rules</a>
+<a class="link-card" href="./nodejs-monorepo-turborepo-ai-rules-generator.html">TypeScript Monorepo (Turborepo + Bun/pnpm) Rules</a></div>
+    </section>
+
+    
+    <footer>
+      <div>© 2026 MCPKit · Sister Suite: <a href="https://marginkit.meloza.app">MarginKit — SaaS Payment Fee & LLM API Cost Calculators</a></div>
+      <div style="display:flex;gap:15px;flex-wrap:wrap;">
+        <a href="./pricing.html">Pricing</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./refund.html">Refund Policy</a>
+      </div>
+    </footer>
+    
+  </div>
+
+  <script>
+    const CATALOG = [{"k": "postgres", "label": "PostgreSQL", "cmd": "npx", "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://readonly_user:PASSWORD@localhost:5432/mydb"], "env": {}}, {"k": "github", "label": "GitHub", "cmd": "npx", "args": ["-y", "@modelcontextprotocol/server-github"], "env": {"GITHUB_PERSONAL_ACCESS_TOKEN": "ghp_YOUR_FINE_GRAINED_PAT"}}, {"k": "supabase", "label": "Supabase", "cmd": "npx", "args": ["-y", "@supabase/mcp-server-supabase@latest", "--read-only", "--project-ref=YOUR_PROJECT_REF"], "env": {"SUPABASE_ACCESS_TOKEN": "sbp_YOUR_PERSONAL_TOKEN"}}, {"k": "stripe", "label": "Stripe", "cmd": "npx", "args": ["-y", "@stripe/mcp", "--tools=all"], "env": {"STRIPE_SECRET_KEY": "rk_live_RESTRICTED_READ_KEY"}}, {"k": "playwright", "label": "Playwright Browser", "cmd": "npx", "args": ["-y", "@playwright/mcp@latest", "--headless"], "env": {}}, {"k": "cloudflare", "label": "Cloudflare Workers & D1", "cmd": "npx", "args": ["-y", "mcp-remote", "https://observability.mcp.cloudflare.com/sse"], "env": {}}, {"k": "slack", "label": "Slack Workspace", "cmd": "npx", "args": ["-y", "@modelcontextprotocol/server-slack"], "env": {"SLACK_BOT_TOKEN": "xoxb-YOUR-BOT-TOKEN", "SLACK_TEAM_ID": "T01234567"}}, {"k": "notion", "label": "Notion Workspace", "cmd": "npx", "args": ["-y", "@notionhq/notion-mcp-server"], "env": {"OPENAPI_MCP_HEADERS": "{\"Authorization\":\"Bearer ntn_YOUR_INTEGRATION_SECRET\",\"Notion-Version\":\"2022-06-28\"}"}}, {"k": "linear", "label": "Linear Issues", "cmd": "npx", "args": ["-y", "mcp-remote", "https://mcp.linear.app/sse"], "env": {}}, {"k": "sqlite", "label": "SQLite Local DB", "cmd": "uvx", "args": ["mcp-server-sqlite", "--db-path", "./data/app.db"], "env": {}}, {"k": "redis", "label": "Redis / Upstash", "cmd": "npx", "args": ["-y", "@modelcontextprotocol/server-redis", "redis://localhost:6379"], "env": {}}, {"k": "docker", "label": "Docker Containers", "cmd": "uvx", "args": ["mcp-server-docker"], "env": {}}, {"k": "kubernetes", "label": "Kubernetes (kubectl)", "cmd": "npx", "args": ["-y", "mcp-server-kubernetes"], "env": {"KUBECONFIG": "~/.kube/config"}}, {"k": "sentry", "label": "Sentry Error Tracking", "cmd": "npx", "args": ["-y", "@sentry/mcp-server@latest"], "env": {"SENTRY_AUTH_TOKEN": "sntrys_YOUR_TOKEN"}}, {"k": "aws", "label": "AWS Cloud & Bedrock", "cmd": "uvx", "args": ["awslabs.core-mcp-server@latest"], "env": {"AWS_PROFILE": "readonly-dev", "AWS_REGION": "us-east-1"}}, {"k": "bigquery", "label": "Google BigQuery", "cmd": "uvx", "args": ["mcp-server-bigquery", "--project", "my-gcp-project", "--location", "US"], "env": {}}, {"k": "filesystem", "label": "Local Filesystem Sandbox", "cmd": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/Users/me/projects/allowed-folder"], "env": {}}, {"k": "git", "label": "Git Repository History", "cmd": "uvx", "args": ["mcp-server-git", "--repository", "."], "env": {}}, {"k": "brave-search", "label": "Brave Web Search", "cmd": "npx", "args": ["-y", "@modelcontextprotocol/server-brave-search"], "env": {"BRAVE_API_KEY": "BSA_YOUR_SEARCH_API_KEY"}}, {"k": "puppeteer", "label": "Puppeteer Headless Chrome", "cmd": "npx", "args": ["-y", "@modelcontextprotocol/server-puppeteer"], "env": {}}, {"k": "figma", "label": "Figma Design-to-Code", "cmd": "npx", "args": ["-y", "figma-developer-mcp", "--stdio"], "env": {"FIGMA_API_KEY": "figd_YOUR_PERSONAL_TOKEN"}}, {"k": "jira", "label": "Atlassian Jira & Confluence", "cmd": "npx", "args": ["-y", "mcp-remote", "https://mcp.atlassian.com/v1/sse"], "env": {}}, {"k": "shopify", "label": "Shopify Dev & GraphQL", "cmd": "npx", "args": ["-y", "@shopify/dev-mcp@latest"], "env": {}}, {"k": "mongodb", "label": "MongoDB Atlas", "cmd": "npx", "args": ["-y", "mongodb-mcp-server", "--readOnly"], "env": {"MDB_MCP_CONNECTION_STRING": "mongodb+srv://readonly:PASS@cluster0.mongodb.net/app"}}, {"k": "mysql", "label": "MySQL / PlanetScale", "cmd": "uvx", "args": ["mcp-server-mysql"], "env": {"MYSQL_HOST": "127.0.0.1", "MYSQL_USER": "readonly", "MYSQL_PASS": "SECRET", "MYSQL_DB": "app"}}, {"k": "grafana", "label": "Grafana & Prometheus", "cmd": "npx", "args": ["-y", "mcp-grafana"], "env": {"GRAFANA_URL": "http://localhost:3000", "GRAFANA_API_KEY": "glsa_YOUR_SERVICE_TOKEN"}}, {"k": "obsidian", "label": "Obsidian Knowledge Vault", "cmd": "uvx", "args": ["mcp-obsidian"], "env": {"OBSIDIAN_API_KEY": "YOUR_LOCAL_REST_KEY"}}, {"k": "airtable", "label": "Airtable Bases", "cmd": "npx", "args": ["-y", "airtable-mcp-server"], "env": {"AIRTABLE_API_KEY": "pat_YOUR_PERSONAL_ACCESS_TOKEN"}}];
+    let activeClient = 'claude';
+
+    const selPreset = document.getElementById('sel-preset');
+    selPreset.innerHTML = CATALOG.map(item =>
+      `<option value="${item.k}" ${item.k === "obsidian" ? 'selected' : ''}>${item.label} MCP Server</option>`
+    ).join('');
+
+    const elName = document.getElementById('inp-name');
+    const elCmd = document.getElementById('inp-cmd');
+    const elArgs = document.getElementById('inp-args');
+    const elEnv = document.getElementById('inp-env');
+    const elOut = document.getElementById('out-code');
+    const elHint = document.getElementById('path-hint');
+    const elWarn = document.getElementById('sec-warn');
+
+    selPreset.addEventListener('change', () => {
+      const found = CATALOG.find(x => x.k === selPreset.value);
+      if (!found) return;
+      elName.value = found.k;
+      elCmd.value = found.cmd;
+      elArgs.value = found.args.join(' ');
+      elEnv.value = Object.entries(found.env).map(([k, v]) => k + '=' + v).join('\n');
+      render();
+    });
+
+    document.querySelectorAll('#client-tabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#client-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeClient = btn.dataset.client;
+        render();
+      });
+    });
+
+    function parseEnv() {
+      const out = {};
+      elEnv.value.split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
+        const idx = line.indexOf('=');
+        if (idx > 0) out[line.slice(0, idx).trim()] = line.slice(idx + 1).trim();
+      });
+      return out;
+    }
+
+    function render() {
+      const name = (elName.value.trim() || 'my-mcp-server').replace(/[^a-zA-Z0-9_-]/g, '-');
+      const cmd = elCmd.value;
+      const args = elArgs.value.trim() ? elArgs.value.trim().split(/\s+/) : [];
+      const env = parseEnv();
+      const envKeys = Object.keys(env);
+
+      const hints = {
+        claude: 'macOS: ~/Library/Application Support/Claude/claude_desktop_config.json | Win: %APPDATA%\\Claude\\claude_desktop_config.json',
+        cursor: 'Project path: .cursor/mcp.json (or global ~/.cursor/mcp.json)',
+        vscode: 'Workspace path: .vscode/mcp.json (uses secure prompt inputs so secrets stay out of Git!)',
+        windsurf: 'Global path: ~/.codeium/windsurf/mcp_config.json',
+        cli: 'Run directly in your terminal for Claude Code:'
+      };
+      elHint.textContent = hints[activeClient];
+
+      if (activeClient === 'vscode') {
+        const inputs = envKeys.map(k => ({
+          type: 'promptString',
+          id: k.toLowerCase().replace(/_/g, '-'),
+          description: 'Enter ' + k,
+          password: true
+        }));
+        const vsEnv = {};
+        envKeys.forEach(k => {
+          vsEnv[k] = '${input:' + k.toLowerCase().replace(/_/g, '-') + '}';
+        });
+        const obj = {
+          ...(inputs.length ? { inputs } : {}),
+          servers: {
+            [name]: {
+              type: 'stdio',
+              command: cmd,
+              args,
+              ...(envKeys.length ? { env: vsEnv } : {})
+            }
+          }
+        };
+        elOut.value = JSON.stringify(obj, null, 2);
+        elWarn.style.color = 'var(--accent)';
+        elWarn.textContent = '✓ VS Code secure ${input:...} secret prompts enabled — safe to commit .vscode/mcp.json.';
+      } else if (activeClient === 'cli') {
+        const envFlags = envKeys.map(k => `-e ${k}="${env[k]}"`).join(' ');
+        elOut.value = `claude mcp add ${name} ${envFlags ? envFlags + ' ' : ''}-- ${cmd} ${args.join(' ')}`;
+        elWarn.style.color = 'var(--muted)';
+        elWarn.textContent = 'Tip: Add -s user to install across all local projects.';
+      } else {
+        const serverEntry = {
+          command: cmd,
+          args,
+          ...(envKeys.length ? { env } : {})
+        };
+        elOut.value = JSON.stringify({ mcpServers: { [name]: serverEntry } }, null, 2);
+        if (envKeys.length > 0 && activeClient === 'cursor') {
+          elWarn.style.color = 'var(--warn)';
+          elWarn.textContent = '⚠ Security check: Add .cursor/mcp.json to .gitignore before pasting real live tokens.';
+        } else {
+          elWarn.style.color = 'var(--accent)';
+          elWarn.textContent = '✓ Valid JSON-RPC stdio MCP configuration.';
+        }
+      }
+    }
+
+    [elName, elCmd, elArgs, elEnv].forEach(el => el.addEventListener('input', render));
+
+    document.getElementById('btn-copy').addEventListener('click', async (e) => {
+      await navigator.clipboard.writeText(elOut.value);
+      const b = e.target;
+      const orig = b.textContent;
+      b.textContent = '✓ Copied!';
+      setTimeout(() => b.textContent = orig, 1400);
+    });
+
+    document.getElementById('btn-dl').addEventListener('click', () => {
+      const blob = new Blob([elOut.value], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = activeClient === 'vscode' ? 'mcp.json' : 'claude_desktop_config.json';
+      a.click();
+    });
+
+    render();
+  </script>
+</body>
+</html>

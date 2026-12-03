@@ -1,0 +1,25 @@
+{
+  "brand_name": "MCPKit",
+  "site_url": "https://mcpkit.meloza.app",
+  "cname": "mcpkit.meloza.app",
+  "indexnow_key": "3e9c7a1f4b8d2e6c0a5f9b3d7e1c4a8f",
+  "support_email": "support@meloza.app",
+  "sister_site": {
+    "name": "MarginKit — SaaS Payment Fee & LLM API Cost Calculators",
+    "url": "https://marginkit.meloza.app"
+  },
+  "mcp_product": {
+    "name": "Production MCP Server & OAuth2 Security Starter Kit (TypeScript)",
+    "price_usd": 35,
+    "original_price_usd": 89,
+    "checkout_url_usd": "https://www.creem.io/product/prod_6kG5ZEUPcS5gSDStAS2JW4",
+    "tagline": "Ship spec-compliant Streamable-HTTP & stdio MCP servers on Cloudflare Workers, Next.js, or Bun — with Bearer scopes, rate limiting & automatic secret redaction."
+  },
+  "vault_product": {
+    "name": "Indie AI SaaS, Multi-LLM Router & MCP Complete Vault (3-in-1)",
+    "price_usd": 69,
+    "original_price_usd": 103,
+    "checkout_url_usd": "https://www.creem.io/product/prod_7QxfJUtBBcRjV4TlztYE9t",
+    "tagline": "Get all 3 production TypeScript kits: Creem+Stripe Billing & Token Quota Guard ($29) + Multi-LLM Failover Router & Cache ($39) + Production MCP Server & OAuth Security ($35)."
+  }
+}

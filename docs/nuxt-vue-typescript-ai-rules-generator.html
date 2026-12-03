@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuxt 4 + Vue 3 Composition API + TypeScript — CLAUDE.md, .cursor/rules & AGENTS.md Generator (2026)</title>
+  <meta name="description" content="Generate battle-tested CLAUDE.md, Cursor .mdc rules, AGENTS.md, and GitHub Copilot instructions for Nuxt 4 + Vue 3 Composition API + TypeScript projects." />
+  <link rel="canonical" href="https://mcpkit.meloza.app/nuxt-vue-typescript-ai-rules-generator.html" />
+  <style>
+:root {
+  --bg: #0a0e16;
+  --card: #121926;
+  --card-alt: #172133;
+  --border: #25334d;
+  --text: #eef3fb;
+  --muted: #93a3bc;
+  --brand: #60a5fa;
+  --accent: #34d399;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { max-width: 1080px; margin: 0 auto; padding: 24px 20px 64px; }
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 18px; margin-bottom: 26px; border-bottom: 1px solid var(--border);
+  flex-wrap: wrap; gap: 12px;
+}
+.logo { font-weight: 800; font-size: 1.25rem; color: var(--text); letter-spacing: -0.02em; }
+.logo span { color: var(--accent); }
+nav { display: flex; gap: 16px; font-size: 0.9rem; flex-wrap: wrap; }
+nav a { color: var(--muted); }
+nav a:hover { color: var(--text); text-decoration: none; }
+.badge {
+  display: inline-block; font-size: 0.76rem; font-weight: 600;
+  color: var(--accent); background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.3); padding: 4px 10px; border-radius: 999px;
+  margin-bottom: 10px;
+}
+h1 { font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.22; letter-spacing: -0.02em; margin-bottom: 10px; }
+.subtitle { color: var(--muted); font-size: 1rem; max-width: 790px; }
+.grid-tool {
+  display: grid; grid-template-columns: 370px 1fr; gap: 20px; margin: 24px 0 32px;
+}
+@media (max-width: 840px) { .grid-tool { grid-template-columns: 1fr; } }
+.panel {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px;
+}
+.field { margin-bottom: 14px; }
+.field label {
+  display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; font-weight: 600;
+}
+input[type="text"], select, textarea {
+  width: 100%; padding: 9px 11px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  font-size: 0.9rem; font-family: inherit;
+}
+textarea.code-out {
+  font-family: var(--mono); font-size: 0.84rem; line-height: 1.55;
+  min-height: 270px; resize: vertical; color: #d6e8ff;
+}
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.tab-btn {
+  background: var(--card-alt); color: var(--muted); border: 1px solid var(--border);
+  padding: 6px 11px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+}
+.tab-btn.active {
+  background: rgba(96, 165, 250, 0.16); color: var(--text); border-color: var(--brand);
+}
+.btn-row { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-block; background: var(--accent); color: #042419;
+  font-weight: 700; padding: 11px 18px; border-radius: 10px; font-size: 0.92rem;
+  border: none; cursor: pointer; white-space: nowrap;
+}
+.btn-primary:hover { opacity: 0.92; text-decoration: none; }
+.btn-sec {
+  background: var(--card-alt); color: var(--text); border: 1px solid var(--border);
+  font-weight: 600; padding: 9px 14px; border-radius: 8px; font-size: 0.85rem; cursor: pointer;
+}
+.path-hint {
+  font-family: var(--mono); font-size: 0.78rem; color: var(--muted);
+  background: var(--card-alt); padding: 8px 10px; border-radius: 8px; margin-bottom: 10px;
+}
+.cta-box {
+  background: linear-gradient(135deg, #13233b 0%, #102b28 100%);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  border-radius: 14px; padding: 24px; margin: 30px 0;
+  display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.cta-box h2 { font-size: 1.22rem; margin-bottom: 6px; }
+.cta-box p { color: var(--muted); font-size: 0.92rem; max-width: 620px; }
+.section { margin-top: 34px; }
+.section h2 { font-size: 1.25rem; margin-bottom: 14px; }
+.faq-item {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 15px 18px; margin-bottom: 10px;
+}
+.faq-item h3 { font-size: 0.98rem; margin-bottom: 5px; }
+.faq-item p { color: var(--muted); font-size: 0.9rem; }
+.links-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 10px;
+}
+.link-card {
+  display: block; background: var(--card); border: 1px solid var(--border);
+  padding: 11px 13px; border-radius: 10px; color: var(--text); font-size: 0.86rem;
+}
+.link-card:hover { border-color: var(--brand); text-decoration: none; }
+footer {
+  margin-top: 52px; padding-top: 22px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  color: var(--muted); font-size: 0.84rem;
+}
+.prose h2 { margin: 22px 0 10px; font-size: 1.2rem; }
+.prose p, .prose li { color: var(--muted); margin-bottom: 10px; }
+.prose ul { padding-left: 20px; }
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do I put CLAUDE.md, AGENTS.md, or Cursor rules in a Nuxt 4 + Vue 3 Composition API + TypeScript repo?", "acceptedAnswer": {"@type": "Answer", "text": "Place CLAUDE.md or AGENTS.md in your repository root, Cursor rules inside .cursor/rules/project.mdc with YAML globs frontmatter, and GitHub Copilot rules in .github/copilot-instructions.md."}}]}</script>
+</head>
+<body>
+  <div class="container">
+    
+    <header>
+      <a class="logo" href="./index.html">MCP<span>Kit</span></a>
+      <nav>
+        <a href="./index.html">MCP Config Builder</a>
+        <a href="./nextjs-app-router-typescript-ai-rules-generator.html">CLAUDE.md & Cursor Rules</a>
+        <a href="./pricing.html">Server SDK ($35–$69)</a>
+        <a href="https://marginkit.meloza.app" rel="noopener">SaaS & LLM Cost Calc ↗</a>
+      </nav>
+    </header>
+    
+    <section>
+      <span class="badge">CLAUDE.md · Cursor .mdc · OpenAI Codex AGENTS.md · Copilot</span>
+      <h1>Nuxt 4 + Vue 3 Composition API + TypeScript: AI Coding Rules Generator</h1>
+      <p class="subtitle">Generate battle-tested CLAUDE.md, Cursor .mdc rules, AGENTS.md, and GitHub Copilot instructions for Nuxt 4 + Vue 3 Composition API + TypeScript projects.</p>
+    </section>
+
+    <div class="grid-tool">
+      <div class="panel">
+        <div class="field">
+          <label>Target Format</label>
+          <select id="sel-fmt">
+            <option value="claude">CLAUDE.md (Claude Code)</option>
+            <option value="cursor">.cursor/rules/stack.mdc (Cursor v0.45+)</option>
+            <option value="agents">AGENTS.md (Codex / OpenAI / Universal)</option>
+            <option value="copilot">.github/copilot-instructions.md</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Package Manager / Test Command</label>
+          <input type="text" id="inp-test" value="bun test && bun run typecheck" />
+        </div>
+        <div class="field">
+          <label><input type="checkbox" id="chk-strict" checked /> Enforce strict type-safety & zero explicit any</label>
+        </div>
+        <div class="field">
+          <label><input type="checkbox" id="chk-sec" checked /> Enforce secret hygiene & parameterized DB queries</label>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label><input type="checkbox" id="chk-minimal" checked /> Forbid unrequested dependencies & over-engineering</label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="path-hint" id="rule-path">Save as: ./CLAUDE.md</div>
+        <textarea class="code-out" id="rule-out" readonly></textarea>
+        <div class="btn-row">
+          <button class="btn-primary" id="btn-copy">Copy Rules File</button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="cta-box">
+      <div>
+        <span class="badge">Production TypeScript MCP Server & Security SDK</span>
+        <h2>Production MCP Server & OAuth2 Security Starter Kit (TypeScript)</h2>
+        <p>Ship spec-compliant Streamable-HTTP & stdio MCP servers on Cloudflare Workers, Next.js, or Bun — with Bearer scopes, rate limiting & automatic secret redaction.</p>
+        <p style="margin-top:7px;font-size:0.86rem;color:var(--accent);">
+          ★ Or unlock the <strong>3-in-1 Complete Developer Vault</strong> (MCP Server SDK + Multi-LLM Router + Creem/Stripe Billing Guard) for <strong>$69</strong> (save $34).
+        </p>
+      </div>
+      <div style="text-align:right;display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
+        <a class="btn-primary" href="https://www.creem.io/product/prod_6kG5ZEUPcS5gSDStAS2JW4" rel="noopener">Get MCP Server Kit — $35 →</a>
+        <a href="https://www.creem.io/product/prod_7QxfJUtBBcRjV4TlztYE9t" rel="noopener" style="font-size:0.85rem;color:var(--brand);">Or 3-in-1 Complete Vault — $69 →</a>
+      </div>
+    </div>
+    
+
+    <section class="section">
+      <h2>More Tech Stack AI Rules Generators</h2>
+      <div class="links-grid"><a class="link-card" href="./nextjs-app-router-typescript-ai-rules-generator.html">Next.js 15 App Router + TypeScript Rules</a>
+<a class="link-card" href="./python-fastapi-pydantic-ai-rules-generator.html">Python 3.12+ FastAPI + Pydantic v2 Rules</a>
+<a class="link-card" href="./react-tailwind-shadcn-ai-rules-generator.html">React 19 + Tailwind CSS v4 + shadcn/ui Rules</a>
+<a class="link-card" href="./cloudflare-workers-hono-ai-rules-generator.html">Cloudflare Workers + Hono + D1/KV Rules</a>
+<a class="link-card" href="./supabase-postgres-rls-ai-rules-generator.html">Supabase + PostgreSQL Row-Level Security Rules</a>
+<a class="link-card" href="./rust-axum-tokio-ai-rules-generator.html">Rust + Tokio + Axum + SQLx Rules</a>
+<a class="link-card" href="./go-chi-sqlc-ai-rules-generator.html">Go 1.24 + Chi/Stdlib Mux + sqlc Rules</a>
+<a class="link-card" href="./expo-react-native-ai-rules-generator.html">Expo SDK + React Native + TypeScript Rules</a>
+<a class="link-card" href="./sveltekit-typescript-ai-rules-generator.html">Svelte 5 Runes + SvelteKit + TypeScript Rules</a>
+<a class="link-card" href="./django-drf-celery-ai-rules-generator.html">Django 5 + DRF / Django Ninja + Celery Rules</a>
+<a class="link-card" href="./nodejs-monorepo-turborepo-ai-rules-generator.html">TypeScript Monorepo (Turborepo + Bun/pnpm) Rules</a></div>
+    </section>
+
+    <section class="section">
+      <h2>Popular MCP Server Config Generators</h2>
+      <div class="links-grid"><a class="link-card" href="./postgres-mcp-config-generator.html">PostgreSQL MCP Config Generator</a>
+<a class="link-card" href="./github-mcp-config-generator.html">GitHub MCP Config Generator</a>
+<a class="link-card" href="./supabase-mcp-config-generator.html">Supabase MCP Config Generator</a>
+<a class="link-card" href="./stripe-mcp-config-generator.html">Stripe MCP Config Generator</a>
+<a class="link-card" href="./playwright-mcp-config-generator.html">Playwright Browser MCP Config Generator</a>
+<a class="link-card" href="./cloudflare-mcp-config-generator.html">Cloudflare Workers & D1 MCP Config Generator</a>
+<a class="link-card" href="./slack-mcp-config-generator.html">Slack Workspace MCP Config Generator</a>
+<a class="link-card" href="./notion-mcp-config-generator.html">Notion Workspace MCP Config Generator</a>
+<a class="link-card" href="./linear-mcp-config-generator.html">Linear Issues MCP Config Generator</a>
+<a class="link-card" href="./sqlite-mcp-config-generator.html">SQLite Local DB MCP Config Generator</a>
+<a class="link-card" href="./redis-mcp-config-generator.html">Redis / Upstash MCP Config Generator</a>
+<a class="link-card" href="./docker-mcp-config-generator.html">Docker Containers MCP Config Generator</a></div>
+    </section>
+
+    
+    <footer>
+      <div>© 2026 MCPKit · Sister Suite: <a href="https://marginkit.meloza.app">MarginKit — SaaS Payment Fee & LLM API Cost Calculators</a></div>
+      <div style="display:flex;gap:15px;flex-wrap:wrap;">
+        <a href="./pricing.html">Pricing</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./refund.html">Refund Policy</a>
+      </div>
+    </footer>
+    
+  </div>
+
+  <script>
+    const STACK = "Nuxt 4 + Vue 3 Composition API + TypeScript";
+    const GLOBS = "*.vue, *.ts";
+    const CORE = "<script setup lang='ts'>, Nitro typed server routes, Pinia/useState SSR hydration safety.";
+
+    const elFmt = document.getElementById('sel-fmt');
+    const elTest = document.getElementById('inp-test');
+    const chkStrict = document.getElementById('chk-strict');
+    const chkSec = document.getElementById('chk-sec');
+    const chkMin = document.getElementById('chk-minimal');
+    const elOut = document.getElementById('rule-out');
+    const elPath = document.getElementById('rule-path');
+
+    function render() {
+      const fmt = elFmt.value;
+      const paths = {
+        claude: 'Save as: ./CLAUDE.md',
+        cursor: 'Save as: ./.cursor/rules/architecture.mdc',
+        agents: 'Save as: ./AGENTS.md',
+        copilot: 'Save as: ./.github/copilot-instructions.md'
+      };
+      elPath.textContent = paths[fmt];
+
+      const lines = [];
+      if (fmt === 'cursor') {
+        lines.push('---');
+        lines.push('description: Architecture & coding standards for ' + STACK);
+        lines.push('globs: ' + GLOBS);
+        lines.push('alwaysApply: true');
+        lines.push('---', '');
+      }
+      lines.push('# ' + STACK + ' — Agent Engineering Rules', '');
+      lines.push('## Verification Command');
+      lines.push('- Always verify changes before finishing: `' + elTest.value.trim() + '`', '');
+      lines.push('## Stack Conventions');
+      lines.push('- ' + CORE);
+      if (chkStrict.checked) {
+        lines.push('- Enforce strict static types at every module boundary; never introduce `any` or unchecked casts.');
+      }
+      if (chkSec.checked) {
+        lines.push('- Never hardcode API keys, tokens, or connection credentials in source files; validate all external inputs.');
+      }
+      if (chkMin.checked) {
+        lines.push('- Prefer standard library and existing workspace packages; never install new dependencies without explicit approval.');
+      }
+      elOut.value = lines.join('\n');
+    }
+
+    [elFmt, elTest, chkStrict, chkSec, chkMin].forEach(el => el.addEventListener('input', render));
+    elFmt.addEventListener('change', render);
+    document.getElementById('btn-copy').addEventListener('click', async (e) => {
+      await navigator.clipboard.writeText(elOut.value);
+      e.target.textContent = '✓ Copied!';
+      setTimeout(() => e.target.textContent = 'Copy Rules File', 1400);
+    });
+    render();
+  </script>
+</body>
+</html>
