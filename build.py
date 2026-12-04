@@ -172,6 +172,9 @@ def footer_html() -> str:
     <footer>
       <div>© {date.today().year} {CONFIG['brand_name']} · Sister Suite: <a href="{sis['url']}">{sis['name']}</a></div>
       <div style="display:flex;gap:15px;flex-wrap:wrap;">
+        <a href="./claude-desktop-mcp-json-syntax-error-fix.html">Fix MCP Errors</a>
+        <a href="./cursor-mcp-api-key-security-guide.html">Secret Prompts Guide</a>
+        <a href="./composio-smithery-alternative-self-hosted-mcp.html">Self-Hosted MCP SDK</a>
         <a href="./pricing.html">Pricing</a>
         <a href="./terms.html">Terms</a>
         <a href="./privacy.html">Privacy</a>
@@ -798,6 +801,57 @@ def main() -> None:
         encoding="utf-8",
     )
 
+    # 4b. High-Intent MCP Troubleshooting, Security & Self-Hosted Alternative Pages
+    guide_pages = [
+        (
+            "claude-desktop-mcp-json-syntax-error-fix",
+            "Fix Claude Desktop claude_desktop_config.json Syntax & spawn npx ENOENT Errors",
+            f"""
+            <p>Getting <code>Server disconnected</code>, <code>Unexpected token in JSON</code>, or <code>spawn npx ENOENT</code> inside Claude Desktop or Cursor? Over 80% of Model Context Protocol startup crashes come from three config traps:</p>
+            <h2>1. Trailing Commas &amp; Unescaped Windows Backslashes</h2>
+            <p>Strict JSON parsers reject trailing commas after the last server block and single backslashes like <code>C:\\Users\\you</code> (must be <code>C:\\\\Users\\\\you</code> or forward slashes). Use our <a href="./index.html"><strong>1-Click Visual MCP Config Generator</strong></a> to output 100% syntax-verified JSON automatically.</p>
+            <h2>2. Fixing <code>spawn npx ENOENT</code> on macOS (nvm / fnm / Volta / Homebrew)</h2>
+            <p>GUI apps on macOS do not inherit your interactive Zsh <code>$PATH</code>. Either symlink Node/npx into <code>/usr/local/bin</code> or pass the absolute path from <code>which npx</code> in the <code>"command"</code> field and include <code>"PATH"</code> in <code>"env"</code>.</p>
+            <h2>3. Building Your Own Crash-Proof Remote MCP Server</h2>
+            <p>Skip fragile local <code>npx</code> wrappers altogether by deploying a Streamable-HTTP TypeScript MCP endpoint on Cloudflare Workers or Bun:</p>
+            {cta_html()}
+            """,
+        ),
+        (
+            "cursor-mcp-api-key-security-guide",
+            "Stop Hardcoding API Keys in .cursor/mcp.json: Secure ${input:...} Secret Prompts",
+            f"""
+            <p>Thousands of public GitHub repositories accidentally leak live PostgreSQL URLs, Stripe secret keys, and GitHub PATs inside committed <code>.mcp.json</code> and <code>.cursor/mcp.json</code> files.</p>
+            <h2>1. Use Runtime Secret Prompts (<code>${{input:API_KEY}}</code>)</h2>
+            <p>VS Code and modern MCP hosts support an <code>"inputs"</code> array with <code>"password": true</code> so credentials are prompted securely at launch and stored in your OS keychain—never in plaintext JSON. Every generator on <a href="./index.html">MCPKit</a> includes a 1-click <strong>VS Code Secret Inputs</strong> tab.</p>
+            <h2>2. Lint Configs in CI With Zero Dependencies</h2>
+            <p>Run our open-source <code>validate_mcp_config.mjs</code> linter from <a href="https://github.com/zhanghucheng/mcpkit" rel="noopener">github.com/zhanghucheng/mcpkit</a> in a pre-commit hook to block accidental token commits.</p>
+            <h2>3. Production Server-Side Secret Redaction &amp; Scoped OAuth2</h2>
+            <p>When shipping MCP tools to teammates or SaaS customers, enforce Bearer token scopes, sliding-window rate limits, and automatic regex secret scrubbing before tool outputs ever reach the LLM context:</p>
+            {cta_html()}
+            """,
+        ),
+        (
+            "composio-smithery-alternative-self-hosted-mcp",
+            "Self-Hosted MCP Server Alternative to Cloud Gateways ($35 One-Time TypeScript Kit)",
+            f"""
+            <p>Routing internal database queries, Stripe billing actions, or customer workspace tokens through third-party hosted MCP directories and $29–$99/mo proxy gateways introduces unnecessary latency, recurring fees, and compliance risk.</p>
+            <h2>Why Engineering Teams Self-Host With MCPKit</h2>
+            <ul>
+              <li><strong>Zero Middleman Token Custody:</strong> Deploy directly to your own Cloudflare Workers, Fly.io, Railway, or Next.js App Router edge routes.</li>
+              <li><strong>Spec-Compliant JSON-RPC 2.0 + Streamable HTTP &amp; stdio:</strong> Zero bloated framework lock-in—clean, auditable TypeScript source code you own forever.</li>
+              <li><strong>Built-In OAuth2 Scope Guard, Rate Limiter &amp; Secret Scrubber:</strong> Ship production-hardened MCP endpoints in 15 minutes for a <strong>$35 one-time license</strong> (or grab the $69 3-in-1 AI SaaS + Router + MCP Vault).</li>
+            </ul>
+            <video style="width:100%;border:1px solid var(--border);border-radius:12px;margin:16px 0;background:#05080f;" controls playsinline preload="metadata" poster="./assets/demo-poster.jpg">
+              <source src="./assets/mcpkit-demo-16x9.mp4" type="video/mp4" />
+            </video>
+            {cta_html()}
+            """,
+        ),
+    ]
+    for g_slug, g_title, g_body in guide_pages:
+        (DIST / f"{g_slug}.html").write_text(static_doc_page(g_title, g_body), encoding="utf-8")
+
     # 5. Encrypted Claim Page
     dl_src = ROOT / "static_downloads"
     dl_dst = DIST / "downloads"
@@ -871,6 +925,7 @@ def main() -> None:
         ["index.html", "pricing.html", "terms.html", "privacy.html", "refund.html"]
         + [f"{s}.html" for s, _ in mcp_links]
         + [f"{s}.html" for s, _ in rule_links]
+        + [f"{g_slug}.html" for g_slug, _, _ in guide_pages]
     )
     urls_xml = "\n".join(
         f"  <url><loc>{CONFIG['site_url']}/{'' if f == 'index.html' else f}</loc><lastmod>{date.today().isoformat()}</lastmod></url>"
@@ -896,7 +951,10 @@ def main() -> None:
         f"- **Indie AI SaaS, Multi-LLM Router & MCP Complete 3-in-1 Vault ($69)**: {CONFIG['vault_product']['checkout_url_usd']}\n\n"
         "## Interactive Generators\n"
         + "\n".join(f"- [{lbl}]({CONFIG['site_url']}/{s}.html)" for s, lbl in (mcp_links + rule_links))
+        + "\n\n## MCP Security & Troubleshooting Guides\n"
+        + "\n".join(f"- [{gt}]({CONFIG['site_url']}/{gs}.html)" for gs, gt, _ in guide_pages)
         + "\n\n## Sister Meloza Tools\n"
+        "- [StepCast](https://stepcast.meloza.app): 15-Second Auto-Zoom Interactive SOP & Bug-Repro Client for Mac, Windows, Chrome & Firefox.\n"
         "- [MarginKit](https://marginkit.meloza.app): Payment Fee & LLM API Profit Margin Calculators.\n"
         "- [LocalLedger](https://ledger.meloza.app): Zero-Upload Offline Bank Statement PDF to CSV, Excel & QuickBooks (.qbo) Converter.\n"
         "- [RatioPack](https://ratios.meloza.app): 1-Click Etsy Wall Art 5-Ratio & True 300 DPI ZIP Packer.\n"

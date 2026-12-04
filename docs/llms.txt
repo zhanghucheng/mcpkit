@@ -48,7 +48,13 @@
 - [Django 5 + DRF / Django Ninja + Celery Rules](https://mcpkit.meloza.app/django-drf-celery-ai-rules-generator.html)
 - [TypeScript Monorepo (Turborepo + Bun/pnpm) Rules](https://mcpkit.meloza.app/nodejs-monorepo-turborepo-ai-rules-generator.html)
 
+## MCP Security & Troubleshooting Guides
+- [Fix Claude Desktop claude_desktop_config.json Syntax & spawn npx ENOENT Errors](https://mcpkit.meloza.app/claude-desktop-mcp-json-syntax-error-fix.html)
+- [Stop Hardcoding API Keys in .cursor/mcp.json: Secure ${input:...} Secret Prompts](https://mcpkit.meloza.app/cursor-mcp-api-key-security-guide.html)
+- [Self-Hosted MCP Server Alternative to Cloud Gateways ($35 One-Time TypeScript Kit)](https://mcpkit.meloza.app/composio-smithery-alternative-self-hosted-mcp.html)
+
 ## Sister Meloza Tools
+- [StepCast](https://stepcast.meloza.app): 15-Second Auto-Zoom Interactive SOP & Bug-Repro Client for Mac, Windows, Chrome & Firefox.
 - [MarginKit](https://marginkit.meloza.app): Payment Fee & LLM API Profit Margin Calculators.
 - [LocalLedger](https://ledger.meloza.app): Zero-Upload Offline Bank Statement PDF to CSV, Excel & QuickBooks (.qbo) Converter.
 - [RatioPack](https://ratios.meloza.app): 1-Click Etsy Wall Art 5-Ratio & True 300 DPI ZIP Packer.

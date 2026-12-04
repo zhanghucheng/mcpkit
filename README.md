@@ -6,7 +6,9 @@
 
 > **Stop hand-editing broken `claude_desktop_config.json` brackets or committing raw API keys into `.cursor/mcp.json`.** MCPKit provides **40+ free, client-side visual generators** for Model Context Protocol (MCP) server configs across **Claude Desktop, Cursor, VS Code (`${input:...}` secret prompts), and `claude mcp add` CLI**, plus production `CLAUDE.md` / `.cursor/rules` / `AGENTS.md` rule files.
 
-👉 **Use All 40+ Generators Free Online:** **[https://mcpkit.meloza.app](https://mcpkit.meloza.app)**
+👉 **Use All 45+ Generators Free Online:** **[https://mcpkit.meloza.app](https://mcpkit.meloza.app)**
+
+![MCPKit Visual Config & Secret Prompt Builder](docs/assets/demo.gif)
 
 ---
 
@@ -32,6 +34,11 @@ node examples/validate_mcp_config.mjs ~/.cursor/mcp.json
 ```
 
 ---
+
+## MCP Troubleshooting & Security Guides
+- [Fix Claude Desktop `claude_desktop_config.json` & `spawn npx ENOENT` Errors](https://mcpkit.meloza.app/claude-desktop-mcp-json-syntax-error-fix.html)
+- [Stop Hardcoding API Keys in `.cursor/mcp.json`: `${input:...}` Guide](https://mcpkit.meloza.app/cursor-mcp-api-key-security-guide.html)
+- [Self-Hosted TypeScript MCP Server Alternative to Cloud Gateways](https://mcpkit.meloza.app/composio-smithery-alternative-self-hosted-mcp.html)
 
 ## Production TypeScript Starter Kits
 Shipping a remote Streamable-HTTP MCP server to customers? Check out the **[Production MCP Server & OAuth2 Security Starter Kit ($35)](https://mcpkit.meloza.app/pricing.html)** — zero-dependency JSON-RPC 2.0 MCP engine + Bearer scope guard + sliding-window rate limiter + automatic secret redaction.
