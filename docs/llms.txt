@@ -52,6 +52,8 @@
 - [Fix Claude Desktop claude_desktop_config.json Syntax & spawn npx ENOENT Errors](https://mcpkit.meloza.app/claude-desktop-mcp-json-syntax-error-fix.html)
 - [Stop Hardcoding API Keys in .cursor/mcp.json: Secure ${input:...} Secret Prompts](https://mcpkit.meloza.app/cursor-mcp-api-key-security-guide.html)
 - [Self-Hosted MCP Server Alternative to Cloud Gateways ($35 One-Time TypeScript Kit)](https://mcpkit.meloza.app/composio-smithery-alternative-self-hosted-mcp.html)
+- [Fix Claude Code CLI .mcp.json Setup, MCP Timeout & Streamable-HTTP 401 Errors](https://mcpkit.meloza.app/claude-code-mcp-server-setup-and-timeout-fix.html)
+- [Migrate MCP Configs Across Claude Desktop, Cursor, Windsurf, Cline & VS Code Safely](https://mcpkit.meloza.app/windsurf-cline-mcp-config-migration-guide.html)
 
 ## Sister Meloza Tools
 - [StepCast](https://stepcast.meloza.app): 15-Second Auto-Zoom Interactive SOP & Bug-Repro Client for Mac, Windows, Chrome & Firefox.

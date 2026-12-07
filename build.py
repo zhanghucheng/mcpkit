@@ -848,6 +848,36 @@ def main() -> None:
             {cta_html()}
             """,
         ),
+        (
+            "claude-code-mcp-server-setup-and-timeout-fix",
+            "Fix Claude Code CLI .mcp.json Setup, MCP Timeout & Streamable-HTTP 401 Errors",
+            f"""
+            <p>Connecting project-scoped MCP servers in <strong>Claude Code</strong> (<code>claude mcp add</code> / <code>.mcp.json</code>) often fails with <code>MCP server timed out</code>, <code>401 Unauthorized</code> on remote Streamable-HTTP endpoints, or <code>stdout</code> JSON-RPC corruption.</p>
+            <h2>1. Isolate Stdout From Debug Logs in Local stdio Servers</h2>
+            <p>Any stray <code>console.log()</code> in a Node/TypeScript stdio MCP server breaks JSON-RPC framing and triggers immediate disconnect timeouts in Claude Code. Route all operational logs to <code>console.error()</code> (stderr) and validate your config with our <a href="./index.html"><strong>Visual MCP Config Builder</strong></a>.</p>
+            <h2>2. Project-Scoped <code>.mcp.json</code> Without Hardcoded Secrets</h2>
+            <p>Never commit raw database URIs or Bearer tokens into repo-level <code>.mcp.json</code>. Reference environment variables or OS keychain prompts, and run our zero-dependency <code>validate_mcp_config.mjs</code> linter in CI.</p>
+            <h2>3. Production Streamable-HTTP Auth &amp; Timeout Guardrails</h2>
+            <p>If your team runs shared remote MCP endpoints for Claude Code, Cursor, and VS Code, use a spec-compliant TypeScript server with Bearer OAuth2 scopes, rate limiting, and automatic secret redaction:</p>
+            {cta_html()}
+            """,
+        ),
+        (
+            "windsurf-cline-mcp-config-migration-guide",
+            "Migrate MCP Configs Across Claude Desktop, Cursor, Windsurf, Cline & VS Code Safely",
+            f"""
+            <p>Every AI coding IDE stores Model Context Protocol configs in a slightly different path and schema: <code>claude_desktop_config.json</code>, <code>.cursor/mcp.json</code>, <code>.vscode/mcp.json</code> (using <code>"servers"</code> + <code>"inputs"</code>), Windsurf <code>mcp_config.json</code>, and Cline <code>cline_mcp_settings.json</code>.</p>
+            <h2>1. Key Schema Differences That Break Copy-Paste</h2>
+            <ul>
+              <li><strong>Top-level key mismatch:</strong> Claude Desktop, Cursor, Windsurf, and Cline expect <code>"mcpServers"</code>, whereas VS Code Copilot expects <code>"servers"</code> paired with an optional <code>"inputs"</code> array for masked password prompts.</li>
+              <li><strong>PATH &amp; runtime drift:</strong> <code>npx</code> and <code>uvx</code> resolve differently in GUI apps vs terminal shells—pin explicit versions or wrap remote endpoints cleanly.</li>
+              <li><strong>Secret sprawl:</strong> Duplicating plaintext API keys across 4 IDE config files multiplies leak risk. Generate clean, syntax-verified configs for all clients from one screen on <a href="./index.html"><strong>MCPKit</strong></a>.</li>
+            </ul>
+            <h2>2. Centralize Team Tools Behind One Self-Hosted MCP Server</h2>
+            <p>Instead of maintaining 20 fragile local <code>npx</code> configs on every developer laptop, deploy one audited Streamable-HTTP TypeScript MCP server with scoped Bearer auth:</p>
+            {cta_html()}
+            """,
+        ),
     ]
     for g_slug, g_title, g_body in guide_pages:
         (DIST / f"{g_slug}.html").write_text(static_doc_page(g_title, g_body), encoding="utf-8")
@@ -955,6 +985,7 @@ def main() -> None:
         + "\n".join(f"- [{gt}]({CONFIG['site_url']}/{gs}.html)" for gs, gt, _ in guide_pages)
         + "\n\n## Sister Meloza Tools\n"
         "- [StepCast](https://stepcast.meloza.app): 15-Second Auto-Zoom Interactive SOP & Bug-Repro Client for Mac, Windows, Chrome & Firefox.\n"
+        "- [PatentGrow](https://patentgrow.meloza.app): Local-First Air-Gapped AI Patent Drafting & Draw.io SVG Drawing Copilot (Ollama / macOS & Windows).\n"
         "- [MarginKit](https://marginkit.meloza.app): Payment Fee & LLM API Profit Margin Calculators.\n"
         "- [LocalLedger](https://ledger.meloza.app): Zero-Upload Offline Bank Statement PDF to CSV, Excel & QuickBooks (.qbo) Converter.\n"
         "- [RatioPack](https://ratios.meloza.app): 1-Click Etsy Wall Art 5-Ratio & True 300 DPI ZIP Packer.\n"
