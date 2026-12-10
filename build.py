@@ -878,6 +878,37 @@ def main() -> None:
             {cta_html()}
             """,
         ),
+        (
+            "openai-codex-cli-mcp-server-setup-guide",
+            "Configure OpenAI Codex CLI MCP Servers in ~/.codex/config.toml Safely",
+            f"""
+            <p>OpenAI Codex CLI loads Model Context Protocol servers from <code>~/.codex/config.toml</code> using <code>[mcp_servers.&lt;name&gt;]</code> tables instead of JSON—causing frequent syntax errors, missing <code>env</code> pass-through, and accidental plaintext token leaks.</p>
+            <h2>1. TOML vs JSON MCP Schema Differences</h2>
+            <ul>
+              <li><strong>Table keys:</strong> Use <code>[mcp_servers.postgres]</code> with <code>command = "npx"</code> and <code>args = ["-y", "@modelcontextprotocol/server-postgres"]</code>, rather than nested JSON objects.</li>
+              <li><strong>Keep secrets out of config.toml:</strong> Reference shell environment variables or isolate sensitive production DBs behind a scoped remote Streamable-HTTP MCP gateway.</li>
+              <li><strong>Generate &amp; validate multi-client configs:</strong> Use <a href="./index.html"><strong>MCPKit Visual Builder</strong></a> to generate clean configs for Claude Desktop, Cursor, VS Code, and Claude Code, then lint your repo with <code>validate_mcp_config.mjs</code>.</li>
+            </ul>
+            <h2>2. Ship One Production Streamable-HTTP MCP Server for Every CLI &amp; IDE</h2>
+            <p>Stop duplicating fragile local <code>npx</code> commands across Codex CLI, Claude Code, and Cursor. Deploy a self-hosted TypeScript MCP server with OAuth2 scopes, rate limits, and automatic secret scrubbing:</p>
+            {cta_html()}
+            """,
+        ),
+        (
+            "github-copilot-agent-vscode-mcp-json-guide",
+            "VS Code GitHub Copilot Agent .vscode/mcp.json & ${input:...} Secret Prompts Guide",
+            f"""
+            <p>GitHub Copilot Agent Mode in VS Code expects workspace MCP configs at <code>.vscode/mcp.json</code> using a top-level <code>"servers"</code> key (not <code>"mcpServers"</code>) plus an <code>"inputs"</code> array for masked runtime credentials.</p>
+            <h2>1. Why Copied Claude/Cursor MCP Configs Fail in VS Code</h2>
+            <ul>
+              <li><strong>Wrong root key:</strong> Rename <code>"mcpServers"</code> to <code>"servers"</code> and explicitly set <code>"type": "stdio"</code> or <code>"type": "http"</code>.</li>
+              <li><strong>Zero plaintext API keys in git:</strong> Define <code>"inputs"</code> with <code>"password": true</code> and reference <code>${{input:my-api-key}}</code> inside <code>"env"</code> or <code>"headers"</code>. Every generator on <a href="./index.html"><strong>MCPKit</strong></a> outputs ready-to-paste VS Code <code>.vscode/mcp.json</code> automatically.</li>
+            </ul>
+            <h2>2. Enterprise-Ready Self-Hosted MCP Server Starter Kit ($35 Once)</h2>
+            <p>Need a team-wide remote MCP endpoint for VS Code Copilot Agent with Bearer OAuth2 scope checks, sliding-window rate limiting, and regex secret redaction?</p>
+            {cta_html()}
+            """,
+        ),
     ]
     for g_slug, g_title, g_body in guide_pages:
         (DIST / f"{g_slug}.html").write_text(static_doc_page(g_title, g_body), encoding="utf-8")
